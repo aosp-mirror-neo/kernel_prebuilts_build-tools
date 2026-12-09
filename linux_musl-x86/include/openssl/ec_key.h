@@ -16,7 +16,7 @@
 #ifndef OPENSSL_HEADER_EC_KEY_H
 #define OPENSSL_HEADER_EC_KEY_H
 
-#include <openssl/base.h>   // IWYU pragma: export
+#include <openssl/base.h>  // IWYU pragma: export
 
 #include <openssl/ec.h>
 #include <openssl/engine.h>
@@ -60,6 +60,11 @@ OPENSSL_EXPORT EC_KEY *EC_KEY_dup(const EC_KEY *src);
 // not mutate `key` for thread-safety purposes and may be used concurrently.
 OPENSSL_EXPORT int EC_KEY_up_ref(EC_KEY *key);
 
+// EC_KEY_dup_ref increases the reference count of `key` and returns the same
+// handle. It does not mutate `key` for thread-safety purposes and may be used
+// concurrently.
+OPENSSL_EXPORT EC_KEY *EC_KEY_dup_ref(const EC_KEY *key);
+
 // EC_KEY_is_opaque returns one if `key` is opaque and doesn't expose its key
 // material. Otherwise it return zero.
 OPENSSL_EXPORT int EC_KEY_is_opaque(const EC_KEY *key);
@@ -101,7 +106,7 @@ OPENSSL_EXPORT unsigned EC_KEY_get_enc_flags(const EC_KEY *key);
 // bitwise-OR of `EC_PKEY_*` values.
 OPENSSL_EXPORT void EC_KEY_set_enc_flags(EC_KEY *key, unsigned flags);
 
-// EC_KEY_get_conv_form returns the conversation form that will be used by
+// EC_KEY_get_conv_form returns the conversion form that will be used by
 // `key`.
 OPENSSL_EXPORT point_conversion_form_t EC_KEY_get_conv_form(const EC_KEY *key);
 
@@ -347,7 +352,7 @@ extern "C++" {
 BSSL_NAMESPACE_BEGIN
 
 BORINGSSL_MAKE_DELETER(EC_KEY, EC_KEY_free)
-BORINGSSL_MAKE_UP_REF(EC_KEY, EC_KEY_up_ref)
+BORINGSSL_MAKE_UP_REF(EC_KEY, EC_KEY_dup_ref)
 
 BSSL_NAMESPACE_END
 
