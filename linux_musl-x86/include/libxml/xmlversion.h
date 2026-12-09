@@ -16,28 +16,28 @@
 /**
  * the version string like "1.2.3"
  */
-#define LIBXML_DOTTED_VERSION "2.16.0"
+#define LIBXML_DOTTED_VERSION "2.15.3"
 
 /**
  * the version number: 1.2.3 value is 10203
  */
-#define LIBXML_VERSION 21600
+#define LIBXML_VERSION 21503
 
 /**
  * the version number string, 1.2.3 value is "10203"
  */
-#define LIBXML_VERSION_STRING "21600"
+#define LIBXML_VERSION_STRING "21503"
 
 /**
  * extra version information, used to show a git commit description
  */
-#define LIBXML_VERSION_EXTRA "-GITv2.15.0-1352-g0c56291e3"
+#define LIBXML_VERSION_EXTRA "-GITv2.15.3-1354-g7e84d39b"
 
 /**
  * Macro to check that the libxml version in use is compatible with
  * the version the software has been compiled against
  */
-#define LIBXML_TEST_VERSION xmlCheckVersion(21600);
+#define LIBXML_TEST_VERSION xmlCheckVersion(21503);
 
 #if 1
 /**
@@ -169,23 +169,10 @@
 #define LIBXML_ICONV_ENABLED
 #endif
 
+#if 0
 /**
- * LIBXML_ICU_ENABLED:
- *
  * Whether icu support is available
- *
- * This is disabled when libxml2 is
- * 1. built for the VNDK.
- * libicuuc.so isn't available in the VNDK.
- * 2. built as an static library on Android
- * libicuuc.so isn't available for static linking.
  */
-#undef LIBXML_ICU_ENABLED
-#ifdef __ANDROID_VNDK__
-#undef LIBXML_ICU_ENABLED
-#elif defined(__ANDROID__) && defined(STATIC_LIBXML)
-#undef LIBXML_ICU_ENABLED
-#else
 #define LIBXML_ICU_ENABLED
 #endif
 
